@@ -11,8 +11,12 @@ export const getAdmin = cache(async () => {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) return null;
-  const { data: isAdmin, error } = await supabase.rpc("minimax_is_admin");
-  if (error || !isAdmin) return null;
+  // Row-level security only shows an admin their own row, so any row means "admin".
+  const { data: rows, error } = await supabase
+    .from("minimax_admins")
+    .select("email")
+    .limit(1);
+  if (error || !rows?.length) return null;
   return { id: user.id, email: user.email };
 });
 
