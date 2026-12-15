@@ -5,7 +5,7 @@ import { useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import { ChevronDownIcon } from "@heroicons/react/24/solid";
 
-export default function AboutHero() {
+export default function AboutHero({ hero }) {
   const { scrollY } = useScroll();
   const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
@@ -21,8 +21,8 @@ export default function AboutHero() {
       {/* Background Image */}
       <div className="absolute inset-0">
         <Image
-          src="/office1.jpg"
-          alt="Skrifstofa MiniMax í Studio E8, Kópavogi"
+          src={hero.image.src}
+          alt={hero.image.alt}
           fill
           className="object-cover"
           priority
@@ -39,7 +39,7 @@ export default function AboutHero() {
             className="font-libre-bodoni mb-6 text-center text-4xl font-light tracking-wide md:text-5xl lg:text-6xl"
             style={{ opacity }}
           >
-            Um okkur
+            {hero.title}
           </motion.h1>
 
           <motion.p
@@ -49,8 +49,7 @@ export default function AboutHero() {
             className="max-w-2xl text-center text-lg md:text-xl"
             style={{ opacity }}
           >
-            Við erum leiðandi fyrirtæki í bókhalds- og fjármálaþjónustu með
-            áratuga reynslu og framúrskarandi þjónustu við viðskiptavini okkar.
+            {hero.text}
           </motion.p>
 
           <motion.button

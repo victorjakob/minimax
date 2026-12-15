@@ -1,9 +1,10 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 
-export default function WhoWeAre() {
+export default function WhoWeAre({ content }) {
   return (
     <div className="relative my-10 w-full overflow-hidden bg-background">
       <div className="container mx-auto grid gap-10 px-4 md:grid-cols-2 md:items-center">
@@ -15,11 +16,12 @@ export default function WhoWeAre() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <div
-            className="h-full w-full bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage: "url('/handshake.jpg')",
-            }}
+          <Image
+            src={content.image.src}
+            alt={content.image.alt}
+            fill
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover"
           />
           {/* Overlay */}
           <div className="absolute inset-0 bg-black/20" />
@@ -34,14 +36,10 @@ export default function WhoWeAre() {
           viewport={{ once: true }}
         >
           <h2 className="text-3xl font-light md:text-4xl lg:text-5xl">
-            Þú ert í öruggum höndum hjá okkur
+            {content.title}
           </h2>
           <p className="text-base font-light leading-relaxed md:text-lg">
-            Við höfum samanlagt margra áratuga reynslu af fjölbreyttum rekstri
-            og höfum stýrt fjölmörgum félögum í margs konar starfsemi í gegnum
-            árin. Við kappkostum að veita viðskiptavinum okkar faglega og
-            áreiðanlega aðstoð í þeim fjölmörgu verkefnum sem snerta rekstur
-            einyrkja og fyrirtækja.
+            {content.text}
           </p>
           <motion.div
             whileHover={{

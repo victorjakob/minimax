@@ -1,8 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { EMAIL, PHONES, tel } from "../lib/contact";
+import { tel } from "../lib/contact";
+import { getContent } from "../lib/content";
 
-export default function Footer() {
+export default async function Footer() {
+  const { email, phones, address } = await getContent("settings");
   return (
     <footer className="border-t border-black/10 bg-background text-main shadow">
       <div className="mx-auto w-full max-w-[90%] p-4 md:p-6 md:py-8">
@@ -49,17 +51,32 @@ export default function Footer() {
           {/* Contact Information */}
           <div className="flex flex-col items-center space-y-2 text-center md:items-end md:space-y-1 md:text-right">
             <p className="text-sm md:text-xs">
-              Studio E8
-              <br /> Engihjalli 8<br />
-              200 Kópavogur
+              {address.place && (
+                <>
+                  {address.place}
+                  <br />
+                </>
+              )}
+              {address.street}
+              <br />
+              {address.postcode} {address.town}
             </p>
-            {PHONES.map((p) => (
-              <a key={p.number} href={tel(p.number)} className="text-sm hover:underline md:text-xs">
+            {phones.map((p) => (
+              <a
+                key={p.number}
+                href={tel(p.number)}
+                className="text-sm hover:underline md:text-xs"
+              >
                 {p.label}: {p.number}
               </a>
             ))}
 
-            <a href={`mailto:${EMAIL}`} className="text-sm hover:underline md:text-xs">{EMAIL}</a>
+            <a
+              href={`mailto:${email}`}
+              className="text-sm hover:underline md:text-xs"
+            >
+              {email}
+            </a>
           </div>
         </div>
 

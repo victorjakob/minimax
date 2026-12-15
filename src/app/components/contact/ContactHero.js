@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-export default function ContactHero() {
+export default function ContactHero({ title, text }) {
   return (
     <section className="max-w[80%] relative overflow-hidden bg-background pt-24">
       <div className="container mx-auto border-b border-black px-4 pb-12">
@@ -13,12 +13,10 @@ export default function ContactHero() {
           className="mx-auto max-w-3xl text-center"
         >
           <h1 className="mb-6 text-4xl font-light tracking-tight text-main md:text-5xl lg:text-6xl">
-            Verið velkomin til okkar{" "}
+            {title}
           </h1>
           <p className="mx-auto mb-8 max-w-2xl text-lg font-light leading-relaxed text-gray-600">
-            Við erum ávallt tilbúin að aðstoða þig. Hvort sem þú hefur
-            spurningar um þjónustu okkar eða vilt ræða þín málefni, þá erum við
-            hér fyrir þig.
+            {text}
           </p>
         </motion.div>
       </div>

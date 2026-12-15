@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-export default function ServicesHero() {
+export default function ServicesHero({ title, text }) {
   return (
     <div className="relative my-20 bg-background pt-28">
       <div className="container mx-auto px-4">
@@ -13,7 +13,7 @@ export default function ServicesHero() {
           className="mb-12 text-center"
         >
           <h1 className="font-libre-bodoni text-4xl font-light tracking-wide text-main md:text-5xl lg:text-6xl">
-            Við leysum þetta fyrir þig
+            {title}
           </h1>
         </motion.div>
 
@@ -23,13 +23,7 @@ export default function ServicesHero() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mx-auto max-w-[70%] space-y-6 text-center text-lg leading-relaxed text-gray-700"
         >
-          <p>
-            Starfsmenn félagsins hafa mikla reynslu af hvers konar reksti og
-            hafa stýrt fjölmörgum félögum áður en þeir hófu störf hjá Minimax
-            ehf. Sú reynsla auk kunnáttu og reynslu af bókhaldi, reikningshaldi
-            og skattamálum hefur verið viðskiptavinum félagsins mikil stoð í
-            þeirra rekstri.
-          </p>
+          <p>{text}</p>
         </motion.div>
       </div>
     </div>

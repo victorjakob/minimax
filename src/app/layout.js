@@ -1,7 +1,4 @@
 import "./globals.css";
-import Topbar from "./components/Topbar";
-import Footer from "./components/Footer";
-import Script from "next/script";
 
 const SITE = "https://www.minimax.is";
 
@@ -47,45 +44,10 @@ export const viewport = {
   themeColor: "#00aa63",
 };
 
-// Business details for Google (shown in search results and on Maps)
-const businessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "AccountingService",
-  name: "MiniMax",
-  url: SITE,
-  image: `${SITE}/opengraph-image.jpg`,
-  logo: `${SITE}/brand/minimax-larett-litur-email.png`,
-  email: "gunnar@minimax.is",
-  telephone: "+354 547 2210",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Engihjalli 8",
-    postalCode: "200",
-    addressLocality: "Kópavogur",
-    addressCountry: "IS",
-  },
-  areaServed: "IS",
-};
-
 export default function RootLayout({ children }) {
   return (
     <html lang="is">
-      <body className={`font-elisabethische antialiased`}>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
-        />
-        <Topbar />
-        {children}
-        <Footer />
-        {/* Cloudflare Web Analytics: cookieless page views, read by the Victory Studio dashboard */}
-        <Script
-          id="cf-web-analytics"
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          strategy="afterInteractive"
-          data-cf-beacon='{"token": "27abc0f2aa9445beb025a634eee8d2b7"}'
-        />
-      </body>
+      <body className={`font-elisabethische antialiased`}>{children}</body>
     </html>
   );
 }
