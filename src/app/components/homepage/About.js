@@ -17,6 +17,7 @@ export default function About({ title, services }) {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
+            data-edit="home:services.title"
             className="mb-8 text-center text-4xl font-extralight tracking-tight md:text-left lg:text-5xl"
           >
             {title}
@@ -48,10 +49,16 @@ export default function About({ title, services }) {
         </div>
 
         {/* Right Section */}
-        <div className="w-full max-w-96 md:w-1/2">
+        <div
+          data-edit-list="services:items"
+          data-edit-kind="service"
+          className="w-full max-w-96 md:w-1/2"
+        >
           {services.map((section, index) => (
             <motion.div
               key={section.id}
+              data-edit={`services:items.${index}`}
+              data-edit-type="service"
               className="cursor-pointer border-b border-gray-300 py-6 last:border-b-0"
               initial={false}
               onClick={() =>

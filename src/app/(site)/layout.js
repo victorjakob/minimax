@@ -1,6 +1,7 @@
 import Script from "next/script";
 import Topbar from "@/app/components/Topbar";
 import Footer from "@/app/components/Footer";
+import EditorGate from "@/app/components/editor/EditorGate";
 import { getContent } from "@/app/lib/content";
 
 const SITE = "https://www.minimax.is";
@@ -34,11 +35,14 @@ export default async function SiteLayout({ children }) {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd(settings)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(businessJsonLd(settings)),
+        }}
       />
       <Topbar />
       {children}
       <Footer />
+      <EditorGate />
       {/* Cloudflare Web Analytics: cookieless page views, read by the Victory Studio dashboard */}
       <Script
         id="cf-web-analytics"

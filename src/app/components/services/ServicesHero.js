@@ -12,7 +12,10 @@ export default function ServicesHero({ title, text }) {
           transition={{ duration: 0.8 }}
           className="mb-12 text-center"
         >
-          <h1 className="font-libre-bodoni text-4xl font-light tracking-wide text-main md:text-5xl lg:text-6xl">
+          <h1
+            data-edit="services:hero.title"
+            className="font-libre-bodoni text-4xl font-light tracking-wide text-main md:text-5xl lg:text-6xl"
+          >
             {title}
           </h1>
         </motion.div>
@@ -23,7 +26,9 @@ export default function ServicesHero({ title, text }) {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="mx-auto max-w-[70%] space-y-6 text-center text-lg leading-relaxed text-gray-700"
         >
-          <p>{text}</p>
+          <p data-edit="services:hero.text" data-edit-type="text">
+            {text}
+          </p>
         </motion.div>
       </div>
     </div>

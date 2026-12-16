@@ -13,6 +13,8 @@ const ServiceCard = ({ service, index }) => {
   return (
     <motion.div
       ref={ref}
+      data-edit={`services:items.${index}`}
+      data-edit-type="service"
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
       transition={{ duration: 0.8, delay: index * 0.3 }}
@@ -47,7 +49,11 @@ export default function Services({ items }) {
   return (
     <div className="py-20">
       <div className="container mx-auto px-4">
-        <div className="flex flex-wrap justify-center gap-12">
+        <div
+          data-edit-list="services:items"
+          data-edit-kind="service"
+          className="flex flex-wrap justify-center gap-12"
+        >
           {items.map((service, index) => (
             <ServiceCard key={service.id} service={service} index={index} />
           ))}

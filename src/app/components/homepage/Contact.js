@@ -84,10 +84,17 @@ export default function Contact({ settings, content }) {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl font-light md:text-4xl lg:text-5xl">
+          <h2
+            data-edit="contact:form.title"
+            className="text-3xl font-light md:text-4xl lg:text-5xl"
+          >
             {content.title}
           </h2>
-          <p className="text-base font-light leading-relaxed md:text-lg">
+          <p
+            data-edit="contact:form.text"
+            data-edit-type="text"
+            className="text-base font-light leading-relaxed md:text-lg"
+          >
             {content.text}
           </p>
         </motion.div>

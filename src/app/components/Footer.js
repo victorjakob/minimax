@@ -50,7 +50,11 @@ export default async function Footer() {
           </div>
 
           {/* Contact Information */}
-          <div className="flex flex-col items-center space-y-2 text-center md:items-end md:space-y-1 md:text-right">
+          <div
+            data-edit="settings:"
+            data-edit-type="settings"
+            className="flex flex-col items-center space-y-2 text-center md:items-end md:space-y-1 md:text-right"
+          >
             <p className="text-sm md:text-xs">
               {address.place && (
                 <>

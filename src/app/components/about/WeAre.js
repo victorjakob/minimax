@@ -11,15 +11,22 @@ export default function WeAre({ title, members }) {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
+          data-edit="about:team.title"
           className="mb-20 text-center text-4xl font-extralight tracking-tight text-main lg:text-5xl"
         >
           {title}
         </motion.h2>
 
-        <div className="grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-2 xl:grid-cols-4">
+        <div
+          data-edit-list="about:team.members"
+          data-edit-kind="member"
+          className="grid grid-cols-1 gap-x-10 gap-y-20 md:grid-cols-2 xl:grid-cols-4"
+        >
           {members.map((member, index) => (
             <motion.div
               key={member.id}
+              data-edit={`about:team.members.${index}`}
+              data-edit-type="member"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: index * 0.2 }}

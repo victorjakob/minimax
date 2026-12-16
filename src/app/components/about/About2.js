@@ -14,13 +14,23 @@ export default function About2({ intro }) {
           transition={{ duration: 0.8 }}
           className="mx-auto w-[85%] space-y-4 md:w-full md:space-y-6 lg:flex-1"
         >
-          <h2 className="font-libre-bodoni text-3xl font-light tracking-tight sm:text-4xl md:text-5xl">
+          <h2
+            data-edit="about:intro.title"
+            className="font-libre-bodoni text-3xl font-light tracking-tight sm:text-4xl md:text-5xl"
+          >
             {intro.title}
           </h2>
-          <p className="text-base leading-relaxed text-gray-700 sm:text-lg lg:leading-loose">
+          <p
+            data-edit="about:intro.text"
+            data-edit-type="text"
+            className="text-base leading-relaxed text-gray-700 sm:text-lg lg:leading-loose"
+          >
             {intro.text}
           </p>
-          <h3 className="text-xl font-light tracking-tight sm:text-2xl md:text-3xl lg:pt-10">
+          <h3
+            data-edit="about:intro.subtitle"
+            className="text-xl font-light tracking-tight sm:text-2xl md:text-3xl lg:pt-10"
+          >
             {intro.subtitle}
           </h3>
         </motion.div>
@@ -32,7 +42,11 @@ export default function About2({ intro }) {
           transition={{ duration: 0.8 }}
           className="mx-auto w-[85%] md:w-full lg:flex-1"
         >
-          <div className="relative h-[300px] w-full overflow-hidden rounded-lg md:h-[400px]">
+          <div
+            data-edit="about:intro.image"
+            data-edit-type="image"
+            className="relative h-[300px] w-full overflow-hidden rounded-lg md:h-[400px]"
+          >
             <Image
               src={intro.image.src}
               alt={intro.image.alt}

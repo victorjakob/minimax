@@ -64,11 +64,26 @@ export default function Location({ settings, visit }) {
           </div>
 
           <div className="text-main">
-            <h2 className="mb-8 text-3xl font-medium">{visit.title}</h2>
+            <h2
+              data-edit="contact:visit.title"
+              className="mb-8 text-3xl font-medium"
+            >
+              {visit.title}
+            </h2>
 
             <div className="space-y-6">
-              <p className="text-lg">{visit.text}</p>
-              <div className="space-y-2">
+              <p
+                data-edit="contact:visit.text"
+                data-edit-type="text"
+                className="text-lg"
+              >
+                {visit.text}
+              </p>
+              <div
+                data-edit="settings:"
+                data-edit-type="settings"
+                className="space-y-2"
+              >
                 {phones.map((p) => (
                   <p key={p.number}>
                     {p.label}:{" "}

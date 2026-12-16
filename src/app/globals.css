@@ -13,20 +13,34 @@
   --brand-darker: #006b3e; /* hover */
 }
 
-
-
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-elisabethische), serif; 
+  font-family: var(--font-elisabethische), serif;
   -webkit-font-smoothing: antialiased; /* Smooth text for WebKit browsers */
   -moz-osx-font-smoothing: grayscale; /* Smooth text for macOS */
 }
-
 
 @font-face {
   font-family: "Elisabethische"; /* The name of the font */
   src: url("/fonts/Elisabethische-Regular.ttf") format("truetype"); /* Path to the font file */
   font-weight: normal; /* Adjust weight if applicable */
-  font-style: normal;  /* Adjust style if applicable */
+  font-style: normal; /* Adjust style if applicable */
+}
+/* On-page editor (admins only): outline what can be edited while edit mode is on. */
+.mm-editing [data-edit] {
+  cursor: pointer;
+}
+.mm-editing [data-edit][data-edit-hover] {
+  outline: 2px dashed #00aa63;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.mm-editing [data-edit-type="image"][data-edit-hover] {
+  outline-style: solid;
+  outline-offset: -4px;
+}
+.mm-editing [data-edit-list] {
+  outline: 1px dashed rgba(0, 170, 99, 0.35);
+  outline-offset: 8px;
 }

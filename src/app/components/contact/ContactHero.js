@@ -12,10 +12,17 @@ export default function ContactHero({ title, text }) {
           transition={{ duration: 0.8 }}
           className="mx-auto max-w-3xl text-center"
         >
-          <h1 className="mb-6 text-4xl font-light tracking-tight text-main md:text-5xl lg:text-6xl">
+          <h1
+            data-edit="contact:hero.title"
+            className="mb-6 text-4xl font-light tracking-tight text-main md:text-5xl lg:text-6xl"
+          >
             {title}
           </h1>
-          <p className="mx-auto mb-8 max-w-2xl text-lg font-light leading-relaxed text-gray-600">
+          <p
+            data-edit="contact:hero.text"
+            data-edit-type="text"
+            className="mx-auto mb-8 max-w-2xl text-lg font-light leading-relaxed text-gray-600"
+          >
             {text}
           </p>
         </motion.div>

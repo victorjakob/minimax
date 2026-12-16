@@ -70,10 +70,14 @@ export default async function AdminHome() {
         </div>
       </section>
 
-      <p className="mt-10 rounded-2xl bg-brand/10 px-6 py-4 text-sm leading-relaxed text-brand-darker">
-        Bráðum: smelltu á texta eða mynd beint á vefnum til að breyta, og ýttu á
-        „Vista“.
-      </p>
+      <div className="mt-10 rounded-2xl bg-brand/10 px-6 py-5 text-sm leading-relaxed text-brand-darker">
+        <p className="font-medium">Svona breytir þú vefnum</p>
+        <p className="mt-1">
+          Opnaðu síðu hér fyrir ofan og smelltu á græna blýantinn neðst í
+          horninu. Smelltu svo á hvaða texta eða mynd sem er, breyttu og ýttu á
+          „Vista“. „Afturkalla“ tekur síðustu breytingu til baka.
+        </p>
+      </div>
     </div>
   );
 }

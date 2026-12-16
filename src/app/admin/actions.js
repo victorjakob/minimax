@@ -2,11 +2,11 @@
 
 import { revalidateTag } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/app/lib/auth";
+import { getAdmin, requireAdmin } from "@/app/lib/auth";
 import { createClient } from "@/app/lib/supabase/server";
 import { CONTENT_KEYS } from "@/app/lib/content/defaults";
 import { CONTENT_SCHEMAS } from "@/app/lib/content/schema";
-import { CONTENT_TAG, contentTag } from "@/app/lib/content";
+import { CONTENT_TAG, contentTag, getContent } from "@/app/lib/content";
 
 // Saves one area of the site. The data is checked here, written as the signed-in admin
 // (so the database's own rules apply too), recorded in the history, and the public
@@ -38,7 +38,18 @@ export async function saveContent(key, data) {
 
   revalidateTag(contentTag(key));
   if (key === "settings") revalidateTag(CONTENT_TAG);
-  return { ok: true };
+  return { ok: true, data: parsed.data };
+}
+
+// What the on-page editor needs: who is signed in and the content behind every page.
+// Returns null for anyone who isn't an admin, so the editor never appears for them.
+export async function getEditorState() {
+  const admin = await getAdmin();
+  if (!admin) return null;
+  const entries = await Promise.all(
+    CONTENT_KEYS.map(async (k) => [k, await getContent(k)]),
+  );
+  return { email: admin.email, content: Object.fromEntries(entries) };
 }
 
 export async function signOut() {

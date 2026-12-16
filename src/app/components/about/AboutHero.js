@@ -31,11 +31,16 @@ export default function AboutHero({ hero }) {
 
       {/* Content Overlay */}
       <div className="absolute inset-0 bg-black bg-opacity-50">
-        <div className="container mx-auto flex h-full flex-col items-center justify-center px-4 text-white">
+        <div
+          data-edit="about:hero.image"
+          data-edit-type="image"
+          className="container mx-auto flex h-full flex-col items-center justify-center px-4 text-white"
+        >
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1 }}
+            data-edit="about:hero.title"
             className="font-libre-bodoni mb-6 text-center text-4xl font-light tracking-wide md:text-5xl lg:text-6xl"
             style={{ opacity }}
           >
@@ -46,6 +51,8 @@ export default function AboutHero({ hero }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.3 }}
+            data-edit="about:hero.text"
+            data-edit-type="text"
             className="max-w-2xl text-center text-lg md:text-xl"
             style={{ opacity }}
           >

@@ -10,6 +10,8 @@ export default function WhoWeAre({ content }) {
       <div className="container mx-auto grid gap-10 px-4 md:grid-cols-2 md:items-center">
         {/* Image Section */}
         <motion.div
+          data-edit="home:whoWeAre.image"
+          data-edit-type="image"
           className="relative h-[400px] overflow-hidden rounded-lg shadow-xl md:h-[700px]"
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -35,10 +37,17 @@ export default function WhoWeAre({ content }) {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          <h2 className="text-3xl font-light md:text-4xl lg:text-5xl">
+          <h2
+            data-edit="home:whoWeAre.title"
+            className="text-3xl font-light md:text-4xl lg:text-5xl"
+          >
             {content.title}
           </h2>
-          <p className="text-base font-light leading-relaxed md:text-lg">
+          <p
+            data-edit="home:whoWeAre.text"
+            data-edit-type="text"
+            className="text-base font-light leading-relaxed md:text-lg"
+          >
             {content.text}
           </p>
           <motion.div

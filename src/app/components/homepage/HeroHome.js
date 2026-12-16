@@ -13,8 +13,15 @@ export default function HeroHome({ hero }) {
           className="object-cover object-center"
         />
       </div>
-      <div className="absolute inset-0 flex flex-col items-center justify-center space-y-10 px-4 text-main">
-        <h1 className="text-center text-3xl text-second sm:text-4xl md:text-5xl">
+      <div
+        data-edit="home:hero.image"
+        data-edit-type="image"
+        className="absolute inset-0 flex flex-col items-center justify-center space-y-10 px-4 text-main"
+      >
+        <h1
+          data-edit="home:hero.title"
+          className="text-center text-3xl text-second sm:text-4xl md:text-5xl"
+        >
           {hero.title}
         </h1>
       </div>
