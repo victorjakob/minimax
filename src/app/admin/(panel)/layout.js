@@ -24,6 +24,20 @@ export default async function PanelLayout({ children }) {
               Stjórnborð
             </span>
           </Link>
+          <nav className="flex items-center gap-1 text-sm">
+            <Link
+              href="/admin"
+              className="text-main/70 rounded-lg px-3 py-2 transition hover:bg-black/5 hover:text-main"
+            >
+              Yfirlit
+            </Link>
+            <Link
+              href="/admin/skilabod"
+              className="text-main/70 rounded-lg px-3 py-2 transition hover:bg-black/5 hover:text-main"
+            >
+              Skilaboð
+            </Link>
+          </nav>
           <div className="flex items-center gap-4 text-sm">
             <span className="text-main/60 hidden sm:inline">{admin.email}</span>
             <form action={signOut}>

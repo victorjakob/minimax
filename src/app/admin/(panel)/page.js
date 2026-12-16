@@ -24,9 +24,12 @@ const when = (iso) =>
 
 export default async function AdminHome() {
   const supabase = await createClient();
-  const { data: saved } = await supabase
-    .from("minimax_content")
-    .select("key, updated_at");
+  const [{ data: saved }, { count: messageCount }] = await Promise.all([
+    supabase.from("minimax_content").select("key, updated_at"),
+    supabase
+      .from("minimax_contact_submissions")
+      .select("id", { count: "exact", head: true }),
+  ]);
   const savedAt = Object.fromEntries(
     (saved || []).map((r) => [r.key, r.updated_at]),
   );
@@ -56,6 +59,20 @@ export default async function AdminHome() {
             </span>
           </Link>
         ))}
+        <Link
+          href="/admin/skilabod"
+          className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-black/5 transition hover:ring-brand/40"
+        >
+          <h2 className="text-lg font-medium">Skilaboð af vefnum</h2>
+          <p className="text-main/60 mt-1 text-sm">
+            {typeof messageCount === "number"
+              ? `${messageCount} skilaboð alls`
+              : "Saga fyrirspurna"}
+          </p>
+          <span className="mt-4 inline-block text-sm text-brand-dark group-hover:underline">
+            Skoða skilaboð →
+          </span>
+        </Link>
       </section>
 
       <div className="mt-10 rounded-2xl bg-brand/10 px-6 py-5 text-sm leading-relaxed text-brand-darker">
