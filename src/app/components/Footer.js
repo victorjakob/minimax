@@ -87,26 +87,24 @@ export default async function Footer() {
 
         <hr className="my-6 border-gray-200 sm:mx-auto lg:my-8" />
 
-        {/* Copyright Section */}
-        <span className="block text-center text-sm md:text-xs">
-          © 2003–{new Date().getFullYear()}{" "}
-          <Link href="/" className="font-semibold hover:underline">
-            MiniMax
-          </Link>
-          . Allur réttur áskilinn.
-        </span>
-
-        {/* Discreet way in for the owner: opens the admin login */}
-        <div className="mt-4 flex justify-center">
+        {/* Copyright, with a discreet way in for the owner (opens the admin login) */}
+        <div className="flex items-center justify-center gap-1 text-sm md:text-xs">
+          <span>
+            © 2003–{new Date().getFullYear()}{" "}
+            <Link href="/" className="font-semibold hover:underline">
+              MiniMax
+            </Link>
+            . Allur réttur áskilinn.
+          </span>
           <Link
             href="/admin"
             aria-label="Innskráning fyrir stjórnendur"
             title="Innskráning"
             prefetch={false}
             rel="nofollow"
-            className="text-main/25 hover:text-main/70 focus-visible:text-main/70 rounded-full p-2 transition-colors"
+            className="text-main/25 hover:text-main/70 focus-visible:text-main/70 rounded-full p-1 transition-colors"
           >
-            <LockClosedIcon className="h-4 w-4" aria-hidden="true" />
+            <LockClosedIcon className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
       </div>
