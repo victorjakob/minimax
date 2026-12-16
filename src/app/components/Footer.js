@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { LockClosedIcon } from "@heroicons/react/24/outline";
 import { tel } from "../lib/contact";
 import { getContent } from "../lib/content";
 
@@ -90,6 +91,20 @@ export default async function Footer() {
           </Link>
           . Allur réttur áskilinn.
         </span>
+
+        {/* Discreet way in for the owner: opens the admin login */}
+        <div className="mt-4 flex justify-center">
+          <Link
+            href="/admin"
+            aria-label="Innskráning fyrir stjórnendur"
+            title="Innskráning"
+            prefetch={false}
+            rel="nofollow"
+            className="text-main/25 hover:text-main/70 focus-visible:text-main/70 rounded-full p-2 transition-colors"
+          >
+            <LockClosedIcon className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
     </footer>
   );
