@@ -6,16 +6,24 @@
 //   NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY – every message is also saved
 //     to minimax_contact_submissions (insert-only for the site), so nothing is lost if email fails
 
-import { EMAIL, PHONES } from "../../lib/contact";
+import { getContent } from "../../lib/content";
 
 const FROM = process.env.RESEND_FROM || "MiniMax <onboarding@resend.dev>";
-const TO = process.env.CONTACT_TO || EMAIL;
 
 const escape = (s = "") =>
-  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
 
 const json = (body, status) =>
-  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
 
 // Light per-instance rate limit: 5 messages per IP per 10 minutes.
 const hits = new Map();
@@ -35,10 +43,15 @@ async function store(row) {
   try {
     const res = await fetch(`${url}/rest/v1/minimax_contact_submissions`, {
       method: "POST",
-      headers: { apikey: key, "Content-Type": "application/json", Prefer: "return=minimal" },
+      headers: {
+        apikey: key,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
       body: JSON.stringify(row),
     });
-    if (!res.ok) console.error("Supabase insert failed:", res.status, await res.text());
+    if (!res.ok)
+      console.error("Supabase insert failed:", res.status, await res.text());
     return res.ok;
   } catch (e) {
     console.error("Supabase insert failed:", e);
@@ -66,19 +79,44 @@ const shell = (inner) => `
 
 export async function POST(req) {
   try {
-    const { name = "", email = "", message = "", phone = "", company = "", website = "", page = "" } =
-      await req.json();
+    const {
+      name = "",
+      email = "",
+      message = "",
+      phone = "",
+      company = "",
+      website = "",
+      page = "",
+    } = await req.json();
 
     // Honeypot filled → pretend success so bots learn nothing.
     if (website) return json({ ok: true }, 200);
 
-    const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
-    if (limited(ip)) return json({ error: "Of margar beiðnir. Reyndu aftur eftir smá stund." }, 429);
+    const ip =
+      req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
+    if (limited(ip))
+      return json(
+        { error: "Of margar beiðnir. Reyndu aftur eftir smá stund." },
+        429,
+      );
 
-    if (!name.trim() || !message.trim() || !phone.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    if (
+      !name.trim() ||
+      !message.trim() ||
+      !phone.trim() ||
+      !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)
+    ) {
       return json({ error: "Vantar upplýsingar." }, 400);
     }
-    if (message.length > 5000 || name.length > 200) return json({ error: "Of langt." }, 400);
+    if (message.length > 5000 || name.length > 200)
+      return json({ error: "Of langt." }, 400);
+
+    const {
+      email: officeEmail,
+      phones: officePhones,
+      address,
+    } = await getContent("settings");
+    const TO = process.env.CONTACT_TO || officeEmail;
 
     const stored = await store({
       name: name.trim(),
@@ -127,15 +165,15 @@ export async function POST(req) {
       to: [email],
       reply_to: TO,
       subject: "Takk fyrir skilaboðin · MiniMax",
-      text: `Sæl/l ${firstName},\n\nTakk fyrir að hafa samband. Við höfum móttekið skilaboðin og svörum yfirleitt innan eins virks dags.\n\nSkilaboðin þín:\n${message}\n\nKveðja,\nMiniMax\n${PHONES.map((p) => `${p.label}: ${p.number}`).join("\n")}\n${EMAIL}`,
+      text: `Sæl/l ${firstName},\n\nTakk fyrir að hafa samband. Við höfum móttekið skilaboðin og svörum yfirleitt innan eins virks dags.\n\nSkilaboðin þín:\n${message}\n\nKveðja,\nMiniMax\n${officePhones.map((p) => `${p.label}: ${p.number}`).join("\n")}\n${officeEmail}`,
       html: shell(`
         <p style="font-size:16px;line-height:1.6;margin:0 0 16px">Sæl/l ${escape(firstName)},</p>
         <p style="font-size:16px;line-height:1.6;margin:0 0 24px">Takk fyrir að hafa samband. Við höfum móttekið skilaboðin og svörum yfirleitt innan eins virks dags.</p>
         <div style="font-size:14px;line-height:1.6;color:#555;white-space:pre-wrap;background:#f6f6f3;border-radius:12px;padding:16px">${escape(message)}</div>
         <p style="font-size:15px;line-height:1.6;margin:24px 0 4px">Kveðja,<br/>MiniMax</p>
         <p style="font-size:12px;line-height:1.7;color:#999;margin:16px 0 0">
-          ${PHONES.map((p) => `${p.label}: ${p.number}`).join("<br/>")}<br/>
-          ${EMAIL} · Engihjalli 8, 200 Kópavogur
+          ${officePhones.map((p) => `${escape(p.label)}: ${escape(p.number)}`).join("<br/>")}<br/>
+          ${officeEmail} · ${escape(address.street)}, ${escape(address.postcode)} ${escape(address.town)}
         </p>
       `),
     }).catch((e) => console.error("Confirmation email failed:", e));

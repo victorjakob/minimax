@@ -1,4 +1,18 @@
+# dependencies
 node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# env and deploy settings
 .env
-.vercel
 .env*
+!.env.example
+.vercel
+
+# OS / editor
+.DS_Store
+
+# Supabase CLI local state
+supabase/.temp/

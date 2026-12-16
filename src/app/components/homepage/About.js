@@ -5,42 +5,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { ChevronDownIcon } from "@heroicons/react/24/solid"; // Import Heroicons
 
-export default function About() {
+export default function About({ title, services }) {
   const [expandedSection, setExpandedSection] = useState(null);
-
-  const sections = [
-    {
-      title: "Skattskil",
-      description:
-        "Tökum að okkur skattskil fyrirtækja og einstaklinga. Sjáum um að skila öllum nauðsynlegum skattframtölum og fylgiskjölum á réttum tíma.",
-    },
-    {
-      title: "Bókhald og reikningshald",
-      description:
-        "Við bjóðum upp á heildstæða bókhaldsþjónustu fyrir fyrirtæki af öllum stærðum. Nákvæmni og fagmennska eru okkar aðalsmerki.",
-    },
-    {
-      title: "Ráðgjöf varðandi skattamál",
-      description:
-        "Sérfræðingar okkar veita sérsniðna skattaráðgjöf fyrir einstaklinga og fyrirtæki. Við tryggjum að þú nýtir alla möguleika til skattahagræðingar og uppfyllir lagalegar skyldur án fyrirhafnar.",
-    },
-    {
-      title: "Fjármálaráðgjöf og rekstrargreiningar",
-      description:
-        "Við hjálpum þér að greina fjárhagsstöðu þíns fyrirtækis og veitum ráðgjöf um hvernig hægt er að bæta reksturinn.",
-    },
-
-    {
-      title: "Ráðgjöf varðandi lífeyrismál",
-      description:
-        "Fagleg ráðgjöf um lífeyrissjóði, sparnað og tryggingar til að tryggja fjárhagslegt öryggi þitt til framtíðar.",
-    },
-    {
-      title: "Ráðningarráðgjöf út frá stjörnukortalestri",
-      description:
-        "Einstök nálgun á ráðningar þar sem við notum stjörnukort til að finna fullkomna samsvörun starfsmanns og fyrirtækis.",
-    },
-  ];
 
   return (
     <div className="w-full bg-foreground py-20 text-second">
@@ -51,9 +17,10 @@ export default function About() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
+            data-edit="home:services.title"
             className="mb-8 text-center text-4xl font-extralight tracking-tight md:text-left lg:text-5xl"
           >
-            Fagleg Þjónusta
+            {title}
           </motion.h2>
           <motion.div
             whileHover={{ scale: 1.05 }}
@@ -82,10 +49,16 @@ export default function About() {
         </div>
 
         {/* Right Section */}
-        <div className="w-full max-w-96 md:w-1/2">
-          {sections.map((section, index) => (
+        <div
+          data-edit-list="services:items"
+          data-edit-kind="service"
+          className="w-full max-w-96 md:w-1/2"
+        >
+          {services.map((section, index) => (
             <motion.div
-              key={index}
+              key={section.id}
+              data-edit={`services:items.${index}`}
+              data-edit-type="service"
               className="cursor-pointer border-b border-gray-300 py-6 last:border-b-0"
               initial={false}
               onClick={() =>
@@ -115,7 +88,7 @@ export default function About() {
                     className="overflow-hidden"
                   >
                     <p className="mt-4 font-light leading-relaxed text-gray-200">
-                      {section.description}
+                      {section.summary}
                     </p>
                   </motion.div>
                 )}

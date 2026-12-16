@@ -1,8 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { EMAIL, PHONES, tel } from "../lib/contact";
+import { LockClosedIcon } from "@heroicons/react/24/outline";
+import { tel } from "../lib/contact";
+import { getContent } from "../lib/content";
 
-export default function Footer() {
+export default async function Footer() {
+  const { email, phones, address } = await getContent("settings");
   return (
     <footer className="border-t border-black/10 bg-background text-main shadow">
       <div className="mx-auto w-full max-w-[90%] p-4 md:p-6 md:py-8">
@@ -47,32 +50,63 @@ export default function Footer() {
           </div>
 
           {/* Contact Information */}
-          <div className="flex flex-col items-center space-y-2 text-center md:items-end md:space-y-1 md:text-right">
+          <div
+            data-edit="settings:"
+            data-edit-type="settings"
+            className="flex flex-col items-center space-y-2 text-center md:items-end md:space-y-1 md:text-right"
+          >
             <p className="text-sm md:text-xs">
-              Studio E8
-              <br /> Engihjalli 8<br />
-              200 Kópavogur
+              {address.place && (
+                <>
+                  {address.place}
+                  <br />
+                </>
+              )}
+              {address.street}
+              <br />
+              {address.postcode} {address.town}
             </p>
-            {PHONES.map((p) => (
-              <a key={p.number} href={tel(p.number)} className="text-sm hover:underline md:text-xs">
+            {phones.map((p) => (
+              <a
+                key={p.number}
+                href={tel(p.number)}
+                className="text-sm hover:underline md:text-xs"
+              >
                 {p.label}: {p.number}
               </a>
             ))}
 
-            <a href={`mailto:${EMAIL}`} className="text-sm hover:underline md:text-xs">{EMAIL}</a>
+            <a
+              href={`mailto:${email}`}
+              className="text-sm hover:underline md:text-xs"
+            >
+              {email}
+            </a>
           </div>
         </div>
 
         <hr className="my-6 border-gray-200 sm:mx-auto lg:my-8" />
 
-        {/* Copyright Section */}
-        <span className="block text-center text-sm md:text-xs">
-          © 2003–{new Date().getFullYear()}{" "}
-          <Link href="/" className="font-semibold hover:underline">
-            MiniMax
+        {/* Copyright, with a discreet way in for the owner (opens the admin login) */}
+        <div className="flex items-center justify-center gap-1 text-sm md:text-xs">
+          <span>
+            © 2003–{new Date().getFullYear()}{" "}
+            <Link href="/" className="font-semibold hover:underline">
+              MiniMax
+            </Link>
+            . Allur réttur áskilinn.
+          </span>
+          <Link
+            href="/admin"
+            aria-label="Innskráning fyrir stjórnendur"
+            title="Innskráning"
+            prefetch={false}
+            rel="nofollow"
+            className="text-main/25 hover:text-main/70 focus-visible:text-main/70 rounded-full p-1 transition-colors"
+          >
+            <LockClosedIcon className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
-          . Allur réttur áskilinn.
-        </span>
+        </div>
       </div>
     </footer>
   );

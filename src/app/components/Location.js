@@ -2,13 +2,19 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { EMAIL, PHONES, tel } from "../lib/contact";
+import { tel } from "../lib/contact";
 
 // Google Maps sets tracking cookies, so the map only loads when the visitor asks for it.
 const MAP_SRC =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1787.5132740553195!2d-21.85818489999999!3d64.10981519999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48d6735b5b6a54db%3A0xea55745367827c1f!2sStudio%20E8!5e1!3m2!1sen!2sis!4v1736613372641!5m2!1sen!2sis";
 
-export default function Location() {
+export default function Location({ settings, visit }) {
+  const { email, phones, address } = settings;
+  const where = [
+    address.place,
+    address.street,
+    `${address.postcode} ${address.town}`,
+  ].filter(Boolean);
   const [showMap, setShowMap] = useState(false);
   return (
     <section className="pb-20">
@@ -34,7 +40,7 @@ export default function Location() {
               ></iframe>
             ) : (
               <div className="flex h-full w-full flex-col items-center justify-center gap-4 rounded-lg bg-gray-100 p-6 text-center text-main">
-                <p className="text-lg">Studio E8, Engihjalli 8, 200 Kópavogur</p>
+                <p className="text-lg">{where.join(", ")}</p>
                 <button
                   type="button"
                   onClick={() => setShowMap(true)}
@@ -58,27 +64,46 @@ export default function Location() {
           </div>
 
           <div className="text-main">
-            <h2 className="mb-8 text-3xl font-medium">
-              Kíktu til okkar í kaffi
+            <h2
+              data-edit="contact:visit.title"
+              className="mb-8 text-3xl font-medium"
+            >
+              {visit.title}
             </h2>
 
             <div className="space-y-6">
-              <p className="text-lg">
-                Hringdu eða sendu okkur skilaboð áður en þú kemur
+              <p
+                data-edit="contact:visit.text"
+                data-edit-type="text"
+                className="text-lg"
+              >
+                {visit.text}
               </p>
-              <div className="space-y-2">
-                {PHONES.map((p) => (
+              <div
+                data-edit="settings:"
+                data-edit-type="settings"
+                className="space-y-2"
+              >
+                {phones.map((p) => (
                   <p key={p.number}>
                     {p.label}:{" "}
-                    <a href={tel(p.number)} className="hover:underline">{p.number}</a>
+                    <a href={tel(p.number)} className="hover:underline">
+                      {p.number}
+                    </a>
                   </p>
                 ))}
                 <p>
                   Netfang:{" "}
-                  <a href={`mailto:${EMAIL}`} className="hover:underline">{EMAIL}</a>
+                  <a href={`mailto:${email}`} className="hover:underline">
+                    {email}
+                  </a>
                 </p>
-                <p>
-                  <br /> Studio E8 <br /> Engihjalli 8 <br /> 200 Kópavogur
+                <p className="pt-6">
+                  {where.map((l) => (
+                    <span key={l} className="block">
+                      {l}
+                    </span>
+                  ))}
                 </p>
               </div>
             </div>

@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { useState } from "react";
-import { EMAIL, PHONES, tel } from "../../lib/contact";
+import { tel } from "../../lib/contact";
 
 const inputBase =
   "mt-1 w-full border bg-white/60 p-3 text-main placeholder:text-gray-400 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20";
@@ -34,7 +34,8 @@ function Field({ id, label, optional, error, children }) {
   );
 }
 
-export default function Contact() {
+export default function Contact({ settings, content }) {
+  const { email, phones } = settings;
   const {
     register,
     handleSubmit,
@@ -83,13 +84,18 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, margin: "-100px" }}
         >
-          <h2 className="text-3xl font-light md:text-4xl lg:text-5xl">
-            Sendu okkur skilaboð
+          <h2
+            data-edit="contact:form.title"
+            className="text-3xl font-light md:text-4xl lg:text-5xl"
+          >
+            {content.title}
           </h2>
-          <p className="text-base font-light leading-relaxed md:text-lg">
-            Sendu okkur skilaboð eða hringdu ef þú hefur einhverjar spurningar.
-            Þú getur líka kíkt í kaffibolla til okkar - við tökum alltaf vel á
-            móti gestum. Hafðu samband og við finnum bestu lausnina fyrir þig.
+          <p
+            data-edit="contact:form.text"
+            data-edit-type="text"
+            className="text-base font-light leading-relaxed md:text-lg"
+          >
+            {content.text}
           </p>
         </motion.div>
 
@@ -111,23 +117,40 @@ export default function Contact() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="flex min-h-[420px] flex-col items-center justify-center rounded-[2rem] border border-main/10 bg-white/50 px-8 py-14 text-center text-main"
+                className="border-main/10 flex min-h-[420px] flex-col items-center justify-center rounded-[2rem] border bg-white/50 px-8 py-14 text-center text-main"
               >
-                <svg viewBox="0 0 52 52" className="mb-8 h-16 w-16 text-brand" aria-hidden="true">
+                <svg
+                  viewBox="0 0 52 52"
+                  className="mb-8 h-16 w-16 text-brand"
+                  aria-hidden="true"
+                >
                   <motion.circle
-                    cx="26" cy="26" r="24" fill="none" stroke="currentColor" strokeWidth="1.5"
-                    initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+                    cx="26"
+                    cy="26"
+                    r="24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
                     transition={{ duration: 0.7, ease: "easeInOut" }}
                   />
                   <motion.path
-                    d="M15 27 l7 7 l15 -16" fill="none" stroke="currentColor" strokeWidth="2"
-                    strokeLinecap="round" strokeLinejoin="round"
-                    initial={{ pathLength: 0 }} animate={{ pathLength: 1 }}
+                    d="M15 27 l7 7 l15 -16"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
                     transition={{ duration: 0.4, delay: 0.6, ease: "easeOut" }}
                   />
                 </svg>
-                <h3 className="text-3xl font-light md:text-4xl">Takk, {sentTo}.</h3>
-                <p className="mt-4 max-w-sm font-light leading-relaxed text-main/80">
+                <h3 className="text-3xl font-light md:text-4xl">
+                  Takk, {sentTo}.
+                </h3>
+                <p className="text-main/80 mt-4 max-w-sm font-light leading-relaxed">
                   Skilaboðin eru komin til okkar. Við svörum yfirleitt innan
                   eins virks dags og staðfesting hefur verið send á netfangið
                   þitt.
@@ -135,7 +158,7 @@ export default function Contact() {
                 <button
                   type="button"
                   onClick={() => setSentTo(null)}
-                  className="mt-10 text-sm font-light underline decoration-main/30 underline-offset-4 transition hover:decoration-main"
+                  className="decoration-main/30 mt-10 text-sm font-light underline underline-offset-4 transition hover:decoration-main"
                 >
                   Senda önnur skilaboð
                 </button>
@@ -152,9 +175,18 @@ export default function Contact() {
                 className="space-y-6"
               >
                 {/* Honeypot: hidden from people, bots fill it in */}
-                <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
+                >
                   <label htmlFor="website">Vefsíða</label>
-                  <input id="website" type="text" tabIndex={-1} autoComplete="off" {...register("website")} />
+                  <input
+                    id="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    {...register("website")}
+                  />
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
@@ -179,7 +211,11 @@ export default function Contact() {
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
-                  <Field id="email" label="Netfang" error={errors.email?.message}>
+                  <Field
+                    id="email"
+                    label="Netfang"
+                    error={errors.email?.message}
+                  >
                     <input
                       {...aria("email")}
                       {...register("email", {
@@ -211,12 +247,19 @@ export default function Contact() {
                   </Field>
                 </div>
 
-                <Field id="message" label="Skilaboð" error={errors.message?.message}>
+                <Field
+                  id="message"
+                  label="Skilaboð"
+                  error={errors.message?.message}
+                >
                   <textarea
                     {...aria("message")}
                     {...register("message", {
                       required: "Hvernig getum við aðstoðað?",
-                      minLength: { value: 5, message: "Skrifaðu aðeins meira." },
+                      minLength: {
+                        value: 5,
+                        message: "Skrifaðu aðeins meira.",
+                      },
                     })}
                     rows="5"
                     className={`${inputBase} resize-y rounded-3xl p-4 ${ring("message")}`}
@@ -234,8 +277,14 @@ export default function Contact() {
                     >
                       Því miður náðum við ekki að senda skilaboðin. Reyndu aftur
                       eða hafðu beint samband í síma{" "}
-                      <a href={tel(PHONES[0].number)} className="underline">{PHONES[0].number}</a>{" "}
-                      eða á <a href={`mailto:${EMAIL}`} className="underline">{EMAIL}</a>.
+                      <a href={tel(phones[0].number)} className="underline">
+                        {phones[0].number}
+                      </a>{" "}
+                      eða á{" "}
+                      <a href={`mailto:${email}`} className="underline">
+                        {email}
+                      </a>
+                      .
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -248,7 +297,10 @@ export default function Contact() {
                   disabled={isSubmitting}
                 >
                   {isSubmitting && (
-                    <span className="h-4 w-4 animate-spin rounded-full border-2 border-second/30 border-t-second" aria-hidden="true" />
+                    <span
+                      className="border-second/30 h-4 w-4 animate-spin rounded-full border-2 border-t-second"
+                      aria-hidden="true"
+                    />
                   )}
                   {isSubmitting ? "Sendi…" : "Senda"}
                 </motion.button>
