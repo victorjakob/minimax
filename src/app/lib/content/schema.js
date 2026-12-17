@@ -37,10 +37,13 @@ const settings = z.object({
         key,
         z.object({
           label: text(key.startsWith("nav") ? 22 : 48),
-          href: text(2048).refine(
-            validDestination,
-            "Veldu síðu eða sláðu inn gilda https://, mailto: eða tel: slóð.",
-          ),
+          href: text(2048)
+            // Preserve links saved before the dedicated app page existed.
+            .transform((href) => (href === "/#appid" ? "/app" : href))
+            .refine(
+              validDestination,
+              "Veldu síðu eða sláðu inn gilda https://, mailto: eða tel: slóð.",
+            ),
         }),
       ]),
     ),

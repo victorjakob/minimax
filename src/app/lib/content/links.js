@@ -1,7 +1,6 @@
 export const destinations = [
   ["/", "Forsíða"],
   ["/app", "MiniMax appið"],
-  ["/#appid", "Forsíða · MiniMax appið"],
   ["/services", "Þjónusta"],
   ["/about", "Um okkur"],
   ["/about#teymid", "Um okkur · Teymið"],
@@ -12,13 +11,12 @@ export const destinations = [
 export const defaultLinks = {
   navHome: { label: "Heim", href: "/" },
   navApp: { label: "MiniMax appið", href: "/app" },
-  appDetails: { label: "Nánar um appið", href: "/app" },
   navServices: { label: "Þjónusta", href: "/services" },
   navAbout: { label: "Um okkur", href: "/about" },
   navContact: { label: "Hafðu samband", href: "/contact" },
   navPrivacy: { label: "Persónuvernd", href: "/personuvernd" },
   heroServices: { label: "Skoða þjónustu", href: "/services" },
-  heroApp: { label: "MiniMax appið", href: "/#appid" },
+  heroApp: { label: "MiniMax appið", href: "/app" },
   apple: {
     label: "App Store",
     href: "https://apps.apple.com/app/id6823999344",

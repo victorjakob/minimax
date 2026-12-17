@@ -1,0 +1,18 @@
+.hero {
+  background: linear-gradient(white 55%, #f7fcfa);
+}
+
+.panel {
+  background:
+    radial-gradient(ellipse at 50% 48%, #f6fffa 0%, transparent 63%),
+    linear-gradient(135deg, #cef5e6, #e6fcf0 48%, #b6f1d7);
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(#00804a35 1px, transparent 1.3px) center / 19px
+    19px;
+  mask-image: radial-gradient(ellipse, transparent 32%, black);
+}

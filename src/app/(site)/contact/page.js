@@ -1,3 +1,4 @@
+import { PhoneIcon, EnvelopeIcon } from "@heroicons/react/24/outline";
 import { tel } from "@/app/lib/contact";
 import Location from "@/app/components/Location";
 import PageHero from "@/app/components/PageHero";
@@ -20,17 +21,19 @@ export default async function Contact() {
   return (
     <main>
       <PageHero area="contact" label="Hafðu samband" {...contact.hero}>
-        <div className="mt-6 flex flex-wrap items-center gap-5 font-semibold">
+        <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-1 font-semibold text-brand-darker">
           <a
             href={tel(settings.phones[0].number)}
-            className="rounded-full bg-main px-6 py-3 text-white hover:bg-brand-darker"
+            className="inline-flex items-center gap-2 py-2 underline-offset-4 hover:underline"
           >
+            <PhoneIcon aria-hidden="true" className="size-5 shrink-0" />
             {settings.phones[0].number}
           </a>
           <a
             href={`mailto:${settings.email}`}
-            className="break-all text-brand-darker underline underline-offset-4"
+            className="inline-flex items-center gap-2 break-all py-2 underline-offset-4 hover:underline"
           >
+            <EnvelopeIcon aria-hidden="true" className="size-5 shrink-0" />
             {settings.email}
           </a>
         </div>

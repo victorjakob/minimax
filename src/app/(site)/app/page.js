@@ -1,6 +1,6 @@
 import styles from "./Motion.module.css";
 import { ActionLink } from "@/app/components/SiteLink";
-import { StoreLinks } from "@/app/components/homepage/AppSection";
+import { StoreLinks } from "./StoreLinks";
 import { getContent } from "@/app/lib/content";
 import Phone from "./Phone";
 import Image from "next/image";

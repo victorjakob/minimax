@@ -40,15 +40,6 @@ export const getContent = cache(async (key) => {
   const defaults = DEFAULT_CONTENT[key];
   const saved = await fetchSaved(key);
   if (!saved) return defaults;
-  // Upgrade the old menu default once. New saves include appDetails,
-  // so an editor can still deliberately link back to the home section.
-  if (
-    key === "settings" &&
-    !saved.links?.appDetails &&
-    saved.links?.navApp?.href === "/#appid"
-  ) {
-    saved.links.navApp.href = "/app";
-  }
   const parsed = CONTENT_SCHEMAS[key].safeParse(withDefaults(defaults, saved));
   if (!parsed.success) {
     console.error(

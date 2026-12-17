@@ -124,7 +124,7 @@ html:has(#site-menu[open]) {
     transition: transform 0.38s var(--mm-ease);
   }
   .mm-jump:is(:hover, :focus-visible) svg {
-    animation: mm-down 0.45s var(--mm-ease);
+    animation: mm-diagonal 0.45s var(--mm-ease);
   }
   .mm-cta:active {
     transform: scale(0.98);
@@ -205,12 +205,12 @@ html:has(#site-menu[open]) {
     transform: translateY(-5px);
   }
 }
-@keyframes mm-down {
+@keyframes mm-diagonal {
   40% {
-    transform: translateY(20px);
+    transform: translate(20px, -20px);
   }
   41% {
-    transform: translateY(-20px);
+    transform: translate(-20px, 20px);
   }
   100% {
     transform: translateY(0);

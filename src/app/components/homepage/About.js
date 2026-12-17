@@ -4,7 +4,10 @@ import { PlusIcon } from "@heroicons/react/24/outline";
 
 export default function About({ title, services }) {
   return (
-    <section className="bg-foreground py-16 text-white md:py-24">
+    <section
+      id="thjonusta"
+      className="scroll-mt-20 bg-foreground py-16 text-white md:py-24"
+    >
       <div className="mx-auto grid w-[89%] max-w-6xl gap-10 md:grid-cols-[2fr_3fr]">
         <div>
           <h2

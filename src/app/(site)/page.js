@@ -1,4 +1,3 @@
-import AppSection from "@/app/components/homepage/AppSection";
 import About from "@/app/components/homepage/About";
 import Contact from "@/app/components/homepage/Contact";
 import HeroHome from "@/app/components/homepage/HeroHome";
@@ -20,7 +19,6 @@ export default async function Home() {
   return (
     <main>
       <HeroHome hero={home.hero} />
-      <AppSection content={home.app} />
       <About title={home.services.title} services={services.items} />
       <WhoWeAre content={home.whoWeAre} />
       <Contact settings={settings} content={contact.form} />

@@ -3,7 +3,13 @@
 import { defaultLinks } from "@/app/lib/content/links";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useContext, useLayoutEffect, useRef } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+} from "react";
 import { MotionConfig } from "framer-motion";
 
 const Links = createContext(defaultLinks);
@@ -13,6 +19,13 @@ export function SiteNavigation({ children, links }) {
   const pathname = usePathname();
   const router = useRouter();
   const pending = useRef(null);
+
+  // Keep previously shared homepage bookmarks working.
+  useEffect(() => {
+    if (pathname === "/" && window.location.hash === "#appid") {
+      router.replace("/app");
+    }
+  }, [pathname, router]);
 
   // Release the old snapshot as soon as Next commits the new route.
   useLayoutEffect(() => {
