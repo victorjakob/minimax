@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import { ActionLink } from "./SiteLink";
 import { tel } from "../lib/contact";
 
 // Google Maps sets tracking cookies, so the map only loads when the visitor asks for it.
@@ -18,14 +19,14 @@ export default function Location({ settings, visit }) {
   const [showMap, setShowMap] = useState(false);
   return (
     <section className="pb-20">
-      <div className="container mx-auto px-4">
+      <div className="mx-auto w-[89%] max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="grid items-center gap-8 rounded-lg bg-background p-8 md:grid-cols-2"
+          className="grid items-center gap-8 rounded-[2rem] bg-foreground p-5 sm:p-10 md:grid-cols-2"
         >
-          <div className="h-[400px] w-full overflow-hidden rounded-lg">
+          <div className="h-80 w-full overflow-hidden rounded-2xl md:h-[400px]">
             {showMap ? (
               <iframe
                 src={MAP_SRC}
@@ -39,34 +40,33 @@ export default function Location({ settings, visit }) {
                 className="rounded-lg"
               ></iframe>
             ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center gap-4 rounded-lg bg-gray-100 p-6 text-center text-main">
+              <div className="flex h-full w-full flex-col items-center justify-center gap-4 rounded-2xl bg-emerald-50 p-6 text-center text-main">
                 <p className="text-lg">{where.join(", ")}</p>
                 <button
+                  data-edit="settings:buttons.map"
                   type="button"
                   onClick={() => setShowMap(true)}
-                  className="border border-main px-8 py-2.5 text-sm transition-all duration-300 hover:bg-main hover:text-white"
+                  className="rounded-full border border-main px-8 py-2.5 text-sm transition-all duration-300 hover:bg-main hover:text-white"
                 >
-                  Sýna kort
+                  {settings.buttons.map}
                 </button>
                 <p className="max-w-xs text-xs text-gray-500">
                   Kortið er frá Google Maps, sem notar vafrakökur.{" "}
-                  <a
+                  <ActionLink
+                    id="map"
                     className="underline"
-                    href="https://maps.google.com/?q=Engihjalli+8,+200+K%C3%B3pavogur"
                     target="_blank"
                     rel="noreferrer"
-                  >
-                    Opna í Google Maps
-                  </a>
+                  />
                 </p>
               </div>
             )}
           </div>
 
-          <div className="text-main">
+          <div className="text-white">
             <h2
               data-edit="contact:visit.title"
-              className="mb-8 text-3xl font-medium"
+              className="mb-8 text-3xl font-bold tracking-tight"
             >
               {visit.title}
             </h2>
@@ -87,14 +87,20 @@ export default function Location({ settings, visit }) {
                 {phones.map((p) => (
                   <p key={p.number}>
                     {p.label}:{" "}
-                    <a href={tel(p.number)} className="hover:underline">
+                    <a
+                      href={tel(p.number)}
+                      className="text-emerald-200 hover:underline"
+                    >
                       {p.number}
                     </a>
                   </p>
                 ))}
                 <p>
                   Netfang:{" "}
-                  <a href={`mailto:${email}`} className="hover:underline">
+                  <a
+                    href={`mailto:${email}`}
+                    className="text-emerald-200 hover:underline"
+                  >
                     {email}
                   </a>
                 </p>

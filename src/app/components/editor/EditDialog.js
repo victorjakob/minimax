@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import LinkFields from "./LinkFields";
+import { useRef, useEffect, useState } from "react";
 import { ImageField, PhoneList, TextArea, TextInput } from "./fields";
 
 const TITLES = {
+  link: "Breyta tengli",
   line: "Breyta texta",
   text: "Breyta texta",
   image: "Breyta mynd",
@@ -13,40 +15,38 @@ const TITLES = {
 };
 
 export function Dialog({ title, children, footer, onClose }) {
+  const ref = useRef(null);
   useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    const overflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = overflow;
-    };
-  }, [onClose]);
-
+    const dialog = ref.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
   return (
-    <div
+    <dialog
+      ref={ref}
       data-editor-ui
-      className="fixed inset-0 z-[200] flex items-end justify-center bg-black/40 p-0 font-sans backdrop-blur-[2px] sm:items-center sm:p-6"
-      onMouseDown={(e) => e.target === e.currentTarget && onClose()}
+      aria-label={title}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="m-auto w-[96vw] max-w-xl rounded-3xl bg-white font-sans text-main shadow-2xl backdrop:bg-emerald-950/30 backdrop:backdrop-blur-sm"
     >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-label={title}
-        className="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl bg-white text-[#2a2829] shadow-2xl sm:rounded-3xl"
-      >
+      <div className="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-t-3xl bg-white text-[#2a2829] shadow-2xl sm:rounded-3xl">
         <div className="border-b border-black/5 px-6 py-4">
           <h2 className="text-lg font-semibold">{title}</h2>
         </div>
         <div className="flex-1 space-y-5 overflow-y-auto px-6 py-5">
           {children}
         </div>
-        <div className="flex items-center gap-3 border-t border-black/5 bg-black/[0.02] px-6 py-4">
+        <div className="flex flex-wrap items-center gap-3 border-t border-black/5 bg-black/[0.02] px-6 py-4">
           {footer}
         </div>
       </div>
-    </div>
+    </dialog>
   );
 }
 
@@ -80,7 +80,17 @@ export default function EditDialog({
   };
   const set = (field) => (v) => setDraft((d) => ({ ...d, [field]: v }));
 
+  const close = () => {
+    if (saving) return;
+    if (
+      JSON.stringify(value) !== JSON.stringify(draft) &&
+      !window.confirm("Hætta við og fleygja óvistuðum breytingum?")
+    )
+      return;
+    onClose();
+  };
   const save = async () => {
+    if (saving) return;
     setSaving(true);
     const res = await onSave(draft);
     setSaving(false);
@@ -96,6 +106,16 @@ export default function EditDialog({
 
   let body;
   switch (type) {
+    case "link":
+      body = (
+        <LinkFields
+          draft={draft}
+          setDraft={setDraft}
+          path={path}
+          errorFor={errorFor}
+        />
+      );
+      break;
     case "line":
       body = (
         <TextInput
@@ -246,7 +266,7 @@ export default function EditDialog({
   return (
     <Dialog
       title={TITLES[type] || "Breyta"}
-      onClose={onClose}
+      onClose={close}
       footer={
         <>
           {onDelete &&
@@ -281,7 +301,7 @@ export default function EditDialog({
             {result?.error && (
               <span className="mr-2 text-sm text-red-700">{result.error}</span>
             )}
-            <button type="button" onClick={onClose} className={secondaryButton}>
+            <button type="button" onClick={close} className={secondaryButton}>
               Hætta við
             </button>
             <button
@@ -290,7 +310,7 @@ export default function EditDialog({
               disabled={saving}
               className={primaryButton}
             >
-              {saving ? "Vistar…" : "Vista"}
+              {saving ? "Vistar…" : "Vista á vef"}
             </button>
           </div>
         </>

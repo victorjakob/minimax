@@ -1,5 +1,6 @@
+import { tel } from "@/app/lib/contact";
 import Location from "@/app/components/Location";
-import ContactHero from "@/app/components/contact/ContactHero";
+import PageHero from "@/app/components/PageHero";
 import ContactForm from "@/app/components/homepage/Contact";
 import { getContent } from "@/app/lib/content";
 
@@ -11,11 +12,29 @@ export const metadata = {
 };
 
 export default async function Contact() {
-  const [contact, settings] = await Promise.all([getContent("contact"), getContent("settings")]);
+  const [contact, settings] = await Promise.all([
+    getContent("contact"),
+    getContent("settings"),
+  ]);
 
   return (
-    <main className="pt-20">
-      <ContactHero title={contact.hero.title} text={contact.hero.text} />
+    <main>
+      <PageHero area="contact" label="Hafðu samband" {...contact.hero}>
+        <div className="mt-6 flex flex-wrap items-center gap-5 font-semibold">
+          <a
+            href={tel(settings.phones[0].number)}
+            className="rounded-full bg-main px-6 py-3 text-white hover:bg-brand-darker"
+          >
+            {settings.phones[0].number}
+          </a>
+          <a
+            href={`mailto:${settings.email}`}
+            className="break-all text-brand-darker underline underline-offset-4"
+          >
+            {settings.email}
+          </a>
+        </div>
+      </PageHero>
       <ContactForm settings={settings} content={contact.form} />
       <Location settings={settings} visit={contact.visit} />
     </main>

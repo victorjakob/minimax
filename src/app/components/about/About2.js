@@ -1,61 +1,49 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 
 export default function About2({ intro }) {
   return (
-    <div className="container mx-auto px-4 py-12 md:py-20">
-      <div className="flex flex-col items-center gap-8 md:gap-12 lg:flex-row lg:items-start">
+    <section className="mx-auto w-[89%] max-w-6xl py-14 md:py-20">
+      <div className="flex flex-col items-center gap-8 md:gap-12 lg:flex-row lg:gap-16">
         {/* Text Content */}
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mx-auto w-[85%] space-y-4 md:w-full md:space-y-6 lg:flex-1"
-        >
+        <div className="mx-auto w-full space-y-4 md:space-y-6 lg:flex-1">
           <h2
             data-edit="about:intro.title"
-            className="font-libre-bodoni text-3xl font-light tracking-tight sm:text-4xl md:text-5xl"
+            className="text-3xl font-bold tracking-tight before:mb-6 before:block before:h-0.5 before:w-12 before:bg-brand-light sm:text-4xl md:text-5xl"
           >
             {intro.title}
           </h2>
           <p
             data-edit="about:intro.text"
             data-edit-type="text"
-            className="text-base leading-relaxed text-gray-700 sm:text-lg lg:leading-loose"
+            className="text-base leading-relaxed text-emerald-50/85 sm:text-lg lg:leading-relaxed"
           >
             {intro.text}
           </p>
           <h3
             data-edit="about:intro.subtitle"
-            className="text-xl font-light tracking-tight sm:text-2xl md:text-3xl lg:pt-10"
+            className="border-l-2 border-brand-light pl-5 text-xl font-medium leading-snug text-emerald-200"
           >
             {intro.subtitle}
           </h3>
-        </motion.div>
+        </div>
 
         {/* Image */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="mx-auto w-[85%] md:w-full lg:flex-1"
-        >
+        <div className="mx-auto w-full lg:flex-1">
           <div
             data-edit="about:intro.image"
             data-edit-type="image"
-            className="relative h-[300px] w-full overflow-hidden rounded-lg md:h-[400px]"
+            className="group relative aspect-[3/2] w-full overflow-hidden rounded-[1.75rem] lg:aspect-[5/4]"
           >
             <Image
               src={intro.image.src}
               alt={intro.image.alt}
               fill
-              className="object-cover"
+              sizes="(min-width:1024px) 45vw, 90vw"
+              className="object-cover motion-safe:transition-transform motion-safe:duration-1000 motion-safe:ease-out motion-safe:group-hover:scale-[1.035]"
             />
           </div>
-        </motion.div>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

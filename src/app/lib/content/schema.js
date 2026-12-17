@@ -1,3 +1,4 @@
+import { defaultLinks, validDestination } from "./links";
 import { z } from "zod";
 
 // The shape of every editable area. Saves are checked against these on the server,
@@ -30,6 +31,21 @@ const id = z
   .regex(/^[a-z0-9-]{1,60}$/, "Ógilt auðkenni");
 
 const settings = z.object({
+  links: z.object(
+    Object.fromEntries(
+      Object.keys(defaultLinks).map((key) => [
+        key,
+        z.object({
+          label: text(key.startsWith("nav") ? 22 : 48),
+          href: text(2048).refine(
+            validDestination,
+            "Veldu síðu eða sláðu inn gilda https://, mailto: eða tel: slóð.",
+          ),
+        }),
+      ]),
+    ),
+  ),
+  buttons: z.object({ submit: text(48), reset: text(48), map: text(48) }),
   email: z.email("Ógilt netfang").max(200),
   phones: z
     .array(
@@ -52,8 +68,16 @@ const settings = z.object({
 });
 
 const home = z.object({
-  hero: z.object({ title: line, image }),
+  hero: z.object({ title: line, description: paragraph, eyebrow: line, image }),
   services: z.object({ title: line }),
+  app: z.object({ title: line, text: paragraph }),
+  appPage: z.object({
+    intro: paragraph,
+    guide: line,
+    steps: z.array(z.object({ title: line, text: paragraph })).length(3),
+    faqTitle: line,
+    faq: z.array(z.object({ title: line, text: paragraph })).length(3),
+  }),
   whoWeAre: z.object({ title: line, text: paragraph, image }),
 });
 

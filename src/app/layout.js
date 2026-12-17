@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./(site)/polish.css";
 
 const SITE = "https://www.minimax.is";
 
@@ -47,7 +48,7 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="is">
-      <body className={`font-elisabethische antialiased`}>{children}</body>
+      <body className="antialiased">{children}</body>
     </html>
   );
 }

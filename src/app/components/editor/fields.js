@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { useLayoutEffect, useId, useRef, useState } from "react";
 import { PhotoIcon, PlusIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { uploadImage } from "./upload";
 
@@ -48,11 +48,23 @@ export function TextInput({
 
 export function TextArea({ label, hint, error, value, onChange, autoFocus }) {
   const ref = useRef(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const el = ref.current;
-    if (!el) return;
-    el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight + 2, 480)}px`;
+    if (!el || CSS.supports("field-sizing", "content")) return;
+
+    // The dialog is hidden on mount. Measure once it has a width, then
+    // remeasure only when wrapping changes, ignoring our own height updates.
+    let width = 0;
+    function fit() {
+      if (!el.clientWidth || width === el.clientWidth) return;
+      width = el.clientWidth;
+      el.style.height = "auto";
+      el.style.height = `${el.scrollHeight + el.offsetHeight - el.clientHeight}px`;
+    }
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(el.parentElement);
+    return () => observer.disconnect();
   }, [value]);
   return (
     <Field label={label} hint={hint} error={error}>
@@ -64,7 +76,7 @@ export function TextArea({ label, hint, error, value, onChange, autoFocus }) {
           value={value ?? ""}
           autoFocus={autoFocus}
           onChange={(e) => onChange(e.target.value)}
-          className={`${inputClass} resize-none leading-relaxed`}
+          className={`${inputClass} block min-h-[calc(3lh+1.5rem+2px)] max-h-[480px] resize-none overflow-y-auto leading-relaxed [field-sizing:content]`}
         />
       )}
     </Field>

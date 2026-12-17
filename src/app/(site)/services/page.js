@@ -1,4 +1,4 @@
-import ServicesHero from "@/app/components/services/ServicesHero";
+import PageHero from "@/app/components/PageHero";
 import ServiceList from "@/app/components/services/Services";
 import { getContent } from "@/app/lib/content";
 
@@ -13,9 +13,9 @@ export default async function Services() {
   const { hero, items } = await getContent("services");
 
   return (
-    <div>
-      <ServicesHero title={hero.title} text={hero.text} />
+    <main>
+      <PageHero area="services" label="Þjónusta" {...hero} />
       <ServiceList items={items} />
-    </div>
+    </main>
   );
 }

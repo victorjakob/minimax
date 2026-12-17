@@ -1,3 +1,4 @@
+import { SiteNavigation } from "@/app/components/SiteLink";
 import Script from "next/script";
 import Topbar from "@/app/components/Topbar";
 import Footer from "@/app/components/Footer";
@@ -39,9 +40,11 @@ export default async function SiteLayout({ children }) {
           __html: JSON.stringify(businessJsonLd(settings)),
         }}
       />
-      <Topbar />
-      {children}
-      <Footer />
+      <SiteNavigation links={settings.links}>
+        <Topbar />
+        {children}
+        <Footer />
+      </SiteNavigation>
       <EditorGate />
       {/* Cloudflare Web Analytics: cookieless page views, read by the Victory Studio dashboard */}
       <Script

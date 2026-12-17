@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --background: #f4f2ee; /* warm paper: calm, not clinical */
-  --foreground: #2a2829;
-  --font-color-main: #2a2829; /* Main font color */
+  --background: #ffffff;
+  --foreground: #102f26;
+  --font-color-main: #102f26; /* Main font color */
   --font-color-second: #ffffff; /* Secondary font color */
   --brand: #00aa63; /* MiniMax green (logo) */
   --brand-light: #38ce86; /* MiniMax light green (logo) */
@@ -16,16 +16,13 @@
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-elisabethische), serif;
+  font-family: "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased; /* Smooth text for WebKit browsers */
   -moz-osx-font-smoothing: grayscale; /* Smooth text for macOS */
 }
 
-@font-face {
-  font-family: "Elisabethische"; /* The name of the font */
-  src: url("/fonts/Elisabethische-Regular.ttf") format("truetype"); /* Path to the font file */
-  font-weight: normal; /* Adjust weight if applicable */
-  font-style: normal; /* Adjust style if applicable */
+h1, h2, h3 {
+  overflow-wrap: anywhere;
 }
 /* On-page editor (admins only): outline what can be edited while edit mode is on. */
 .mm-editing [data-edit] {

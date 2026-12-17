@@ -6,14 +6,14 @@ import { useState } from "react";
 import { tel } from "../../lib/contact";
 
 const inputBase =
-  "mt-1 w-full border bg-white/60 p-3 text-main placeholder:text-gray-400 transition-colors focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand/20";
+  "mt-1 w-full border bg-white p-3 text-main placeholder:text-gray-500 transition-[border-color,box-shadow] duration-200 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand/10";
 
 function Field({ id, label, optional, error, children }) {
   return (
     <div>
       <label htmlFor={id} className="block pl-3 text-sm font-light text-main">
         {label}{" "}
-        {optional && <span className="text-gray-400">(valfrjálst)</span>}
+        {optional && <span className="text-gray-500">(valfrjálst)</span>}
       </label>
       {children}
       <AnimatePresence>
@@ -65,7 +65,7 @@ export default function Contact({ settings, content }) {
   const ring = (name) =>
     errors[name]
       ? "border-red-400 focus:border-red-500"
-      : "border-gray-300 focus:border-brand";
+      : "border-emerald-950/20 hover:border-emerald-800/40 focus:border-brand-dark";
 
   const aria = (name) => ({
     id: name,
@@ -74,39 +74,27 @@ export default function Contact({ settings, content }) {
   });
 
   return (
-    <div className="relative my-20 w-full overflow-hidden">
-      <div className="container mx-auto grid gap-10 px-4 md:grid-cols-2 md:items-center">
+    <div className="relative w-full overflow-hidden py-14 md:py-20">
+      <div className="mx-auto grid w-[89%] max-w-6xl gap-10 lg:grid-cols-[.85fr_1.15fr] lg:items-center">
         {/* Text Content */}
-        <motion.div
-          className="space-y-6 text-main"
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 0.9, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true, margin: "-100px" }}
-        >
+        <div className="space-y-5 text-main lg:max-w-[25rem]">
           <h2
             data-edit="contact:form.title"
-            className="text-3xl font-light md:text-4xl lg:text-5xl"
+            className="text-balance text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl"
           >
             {content.title}
           </h2>
           <p
             data-edit="contact:form.text"
             data-edit-type="text"
-            className="text-base font-light leading-relaxed md:text-lg"
+            className="text-pretty text-base font-light leading-relaxed md:text-lg md:leading-relaxed"
           >
             {content.text}
           </p>
-        </motion.div>
+        </div>
 
         {/* Form / confirmation */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true, margin: "-100px" }}
-          className="relative"
-        >
+        <div className="relative rounded-[2rem] bg-[#f1faf6] p-5 sm:p-8">
           <AnimatePresence mode="wait">
             {sentTo ? (
               <motion.div
@@ -156,11 +144,12 @@ export default function Contact({ settings, content }) {
                   þitt.
                 </p>
                 <button
+                  data-edit="settings:buttons.reset"
                   type="button"
                   onClick={() => setSentTo(null)}
                   className="decoration-main/30 mt-10 text-sm font-light underline underline-offset-4 transition hover:decoration-main"
                 >
-                  Senda önnur skilaboð
+                  {settings.buttons.reset}
                 </button>
               </motion.div>
             ) : (
@@ -168,7 +157,7 @@ export default function Contact({ settings, content }) {
                 key="form"
                 onSubmit={handleSubmit(onSubmit)}
                 noValidate
-                initial={{ opacity: 0 }}
+                initial={false}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, y: 16 }}
                 transition={{ duration: 0.3 }}
@@ -290,10 +279,11 @@ export default function Contact({ settings, content }) {
                 </AnimatePresence>
 
                 <motion.button
+                  data-edit="settings:buttons.submit"
                   type="submit"
                   className="flex w-full items-center justify-center gap-3 rounded-full bg-main px-6 py-3 text-white transition-colors hover:bg-brand-darker disabled:cursor-wait disabled:opacity-80"
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.99 }}
                   disabled={isSubmitting}
                 >
                   {isSubmitting && (
@@ -302,12 +292,12 @@ export default function Contact({ settings, content }) {
                       aria-hidden="true"
                     />
                   )}
-                  {isSubmitting ? "Sendi…" : "Senda"}
+                  {isSubmitting ? "Sendi…" : settings.buttons.submit}
                 </motion.button>
               </motion.form>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

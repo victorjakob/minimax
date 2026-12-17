@@ -1,9 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import ActionChoice from "./ActionChoice";
+import { useCallback, useEffect, useState, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
   ArrowUturnLeftIcon,
+  ArrowUturnRightIcon,
   CheckCircleIcon,
   ListBulletIcon,
   PencilIcon,
@@ -46,6 +48,10 @@ export default function Editor() {
   const [on, setOn] = useState(false);
   const [editing, setEditing] = useState(null); // { key, path, type }
   const [listing, setListing] = useState(null); // { key, path, kind, min }
+  const [choice, setChoice] = useState(null);
+  const opening = useRef(null);
+  const [redo, setRedo] = useState([]);
+  const busy = useRef(false);
   const [undo, setUndo] = useState([]);
   const [toast, setToast] = useState(null);
   const [anchors, setAnchors] = useState([]);
@@ -67,18 +73,38 @@ export default function Editor() {
     return () => document.documentElement.classList.remove("mm-editing");
   }, [on, state]);
 
+  useEffect(() => {
+    setChoice(null);
+    setEditing(null);
+    setListing(null);
+  }, [pathname]);
+
   // Clicks in edit mode open the editor instead of following links or toggling things.
   useEffect(() => {
     if (!on) return;
     let hovered = null;
     const onClick = (e) => {
       if (e.target.closest?.("[data-editor-ui]")) return;
+      const action = e.target.closest?.("a[href],button,summary");
+      if (action && opening.current === action) return;
       const el = e.target.closest?.("[data-edit]");
-      if (!el) return;
+      const contact =
+        action?.matches('a[href^="tel:"],a[href^="mailto:"]') &&
+        !action.dataset.edit;
+      if (!el && !contact) return;
       e.preventDefault();
       e.stopPropagation();
-      const { key, path } = parseRef(el.dataset.edit);
-      setEditing({ key, path, type: el.dataset.editType || "line" });
+      const ref = contact
+        ? { key: "settings", path: "", type: "settings" }
+        : { ...parseRef(el.dataset.edit), type: el.dataset.editType || "line" };
+      if (action) {
+        setChoice({
+          ...ref,
+          action,
+          label: action.innerText.trim() || action.getAttribute("aria-label"),
+          href: action.getAttribute("href"),
+        });
+      } else setEditing(ref);
     };
     const onOver = (e) => {
       const el = e.target.closest?.("[data-edit]");
@@ -147,23 +173,38 @@ export default function Editor() {
   const save = useCallback(
     async (key, data, { record = true } = {}) => {
       const before = state.content[key];
-      const res = await saveContent(key, data);
+      if (busy.current) return { ok: false, error: "Vistun í gangi." };
+      busy.current = true;
+      let res;
+      try {
+        res = await saveContent(key, data);
+      } catch {
+        return { ok: false, error: "Ekki tókst að vista. Reyndu aftur." };
+      } finally {
+        busy.current = false;
+      }
       if (!res.ok) return res;
+      if (record) setRedo([]);
       if (record) setUndo((u) => [...u.slice(-29), { key, data: before }]);
       setState((s) => ({ ...s, content: { ...s.content, [key]: res.data } }));
       router.refresh();
-      flash(record ? "Vistað" : "Breyting afturkölluð");
+      if (record) flash("Vistað á vefnum");
       return res;
     },
     [state, router],
   );
 
-  const undoLast = async () => {
-    const last = undo.at(-1);
-    if (!last) return;
+  const restore = async (forward = false) => {
+    const last = (forward ? redo : undo).at(-1);
+    if (!last || busy.current) return;
+    const current = { key: last.key, data: state.content[last.key] };
     const res = await save(last.key, last.data, { record: false });
-    if (res.ok) setUndo((u) => u.slice(0, -1));
-    else flash("Ekki tókst að afturkalla", "error");
+    if (!res.ok) return flash(res.error, "error");
+    const pop = (stack) => stack.slice(0, -1);
+    const push = (stack) => [...stack, current];
+    setUndo(forward ? push : pop);
+    setRedo(forward ? pop : push);
+    flash(forward ? "Breyting endurheimt" : "Breyting afturkölluð");
   };
 
   if (!state) return null;
@@ -174,28 +215,66 @@ export default function Editor() {
 
   return (
     <>
+      {choice && (
+        <ActionChoice
+          choice={choice}
+          onClose={() => setChoice(null)}
+          onEdit={() => {
+            choice.action.closest("dialog")?.close();
+            setEditing({
+              key: choice.key,
+              path: choice.path,
+              type: choice.type,
+            });
+            setChoice(null);
+          }}
+          onOpen={() => {
+            const action = choice.action;
+            setChoice(null);
+            if (!action.isConnected) return;
+            opening.current = action;
+            try {
+              action.click();
+            } finally {
+              opening.current = null;
+            }
+          }}
+        />
+      )}
+
       {/* Toolbar */}
       <div
         data-editor-ui
-        className="fixed bottom-5 left-1/2 z-[150] -translate-x-1/2 font-sans"
+        className="fixed bottom-5 left-1/2 z-[150] w-max max-w-[96vw] -translate-x-1/2 font-sans"
       >
         {on ? (
-          <div className="flex items-center gap-1 rounded-full bg-[#2a2829] py-1.5 pl-5 pr-1.5 text-sm text-white shadow-2xl ring-1 ring-white/10">
+          <div className="flex items-center gap-1 rounded-full bg-[#102f26] py-1.5 pl-5 pr-1.5 text-sm text-white shadow-2xl ring-1 ring-white/10">
             <PencilIcon className="mr-1 h-4 w-4 text-[#38ce86]" />
-            <span className="mr-3 hidden sm:inline">
-              Smelltu á texta eða mynd til að breyta
-            </span>
-            <span className="mr-3 sm:hidden">Breytingahamur</span>
+            <span className="mr-3 hidden sm:inline">Breytingahamur</span>
+
             <button
               type="button"
-              onClick={undoLast}
+              onClick={() => restore()}
+              aria-label="Afturkalla"
+              title="Afturkalla"
               disabled={!undo.length}
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 transition hover:bg-white/10 disabled:opacity-30"
             >
               <ArrowUturnLeftIcon className="h-4 w-4" />{" "}
               <span className="hidden sm:inline">Afturkalla</span>
             </button>
+            <button
+              type="button"
+              aria-label="Endurtaka"
+              title="Endurtaka"
+              disabled={!redo.length}
+              onClick={() => restore(true)}
+              className="rounded-full px-3 py-2 hover:bg-white/10 disabled:opacity-30"
+            >
+              <ArrowUturnRightIcon className="h-4 w-4" />
+            </button>
             <a
+              aria-label="Stjórnborð"
               href="/admin"
               className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 transition hover:bg-white/10"
             >
@@ -253,7 +332,7 @@ export default function Editor() {
           data-editor-ui
           role="status"
           className={`fixed left-1/2 top-6 z-[250] -translate-x-1/2 rounded-full px-4 py-2 font-sans text-sm text-white shadow-lg ${
-            toast.tone === "error" ? "bg-red-700" : "bg-[#2a2829]"
+            toast.tone === "error" ? "bg-red-700" : "bg-[#102f26]"
           }`}
         >
           <span className="inline-flex items-center gap-1.5">

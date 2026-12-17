@@ -1,0 +1,228 @@
+:root {
+  --mm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.navbar {
+  background: white;
+  border-bottom: 1px solid transparent;
+}
+.navbar.is-compact {
+  background: rgb(255 255 255 / 0.92);
+  backdrop-filter: blur(18px) saturate(135%);
+  border-color: rgb(16 47 38 / 0.08);
+}
+.mm-logo {
+  transform-origin: left center;
+}
+.is-compact .mm-logo {
+  transform: scale(0.87);
+}
+.mm-nav-link,
+.mm-jump span:first-child {
+  position: relative;
+}
+.mm-nav-link::after,
+.mm-jump span:first-child::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 2px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.mm-nav-link:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--brand-dark);
+}
+.mm-nav-link:is(:hover, :focus-visible, [aria-current])::after,
+.mm-jump:is(:hover, :focus-visible) span:first-child::after {
+  transform: scaleX(1);
+}
+.mm-cta[aria-current] {
+  background: var(--brand-darker);
+}
+.mm-arrow {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #def8eb;
+  overflow: hidden;
+}
+.mm-jump:is(:hover, :focus-visible) .mm-arrow {
+  background: var(--brand-dark);
+  color: white;
+}
+html:has(#site-menu[open]) {
+  overflow: hidden;
+}
+.mm-menu {
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(90vw, 25rem);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  color: var(--foreground);
+  overscroll-behavior: contain;
+}
+.mm-menu::backdrop {
+  background: #06291f59;
+  backdrop-filter: blur(5px);
+}
+:where(.navbar, .navbar ~ main, .navbar ~ footer)
+  :is(a, button, summary):focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 5px;
+}
+.navbar ~ main :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+.navbar ~ main p {
+  text-wrap: pretty;
+}
+.mm-service[open] summary {
+  color: var(--brand-light);
+}
+.mm-service summary {
+  touch-action: manipulation;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.navbar) {
+    scroll-behavior: smooth;
+  }
+  .navbar {
+    view-transition-name: mm-header;
+    transition:
+      height 0.38s var(--mm-ease),
+      background-color 0.3s,
+      border-color 0.3s;
+  }
+  .mm-logo {
+    transition: transform 0.38s var(--mm-ease);
+  }
+  .mm-cta,
+  .mm-card {
+    transition:
+      transform 0.4s var(--mm-ease),
+      box-shadow 0.4s var(--mm-ease),
+      background-color 0.24s,
+      color 0.24s,
+      border-color 0.24s;
+  }
+  .mm-nav-link,
+  .mm-arrow,
+  .mm-service summary,
+  .navbar ~ footer a {
+    transition:
+      color 0.2s,
+      background-color 0.2s;
+  }
+  .mm-nav-link::after,
+  .mm-jump span:first-child::after,
+  .mm-card a svg {
+    transition: transform 0.38s var(--mm-ease);
+  }
+  .mm-jump:is(:hover, :focus-visible) svg {
+    animation: mm-down 0.45s var(--mm-ease);
+  }
+  .mm-cta:active {
+    transform: scale(0.98);
+  }
+  .mm-menu[open] {
+    animation: mm-slide 0.36s var(--mm-ease);
+  }
+  .mm-menu[open]::backdrop {
+    animation: mm-fade 0.25s ease-out;
+  }
+  .mm-menu[open] nav a {
+    animation: mm-enter 0.38s var(--mm-ease) calc(var(--order) * 35ms) backwards;
+  }
+  .mm-service[open] p {
+    animation: mm-enter 0.35s var(--mm-ease);
+  }
+  @supports (interpolate-size: allow-keywords) {
+    .mm-service {
+      interpolate-size: allow-keywords;
+    }
+    .mm-service::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.34s var(--mm-ease),
+        content-visibility 0.34s allow-discrete;
+    }
+    .mm-service[open]::details-content {
+      block-size: auto;
+    }
+  }
+  @media (hover: hover) {
+    .mm-cta:hover,
+    .mm-card:is(:hover, :focus-within) {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px -10px #00342138;
+    }
+    .mm-card:is(:hover, :focus-within) a svg {
+      transform: translate(2px, -2px);
+    }
+    .navbar ~ footer a:hover {
+      color: var(--brand-darker);
+    }
+  }
+  /* Leave the header in its own layer while the page changes underneath. */
+  ::view-transition-old(root) {
+    animation: mm-exit 0.18s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: mm-enter 0.38s var(--mm-ease) both;
+  }
+  ::view-transition-group(mm-header) {
+    animation-duration: 0.28s;
+    animation-timing-function: var(--mm-ease);
+  }
+  ::view-transition-old(mm-header) {
+    animation: none;
+    opacity: 0;
+  }
+  ::view-transition-new(mm-header) {
+    animation: none;
+  }
+  @supports not (view-transition-name: none) {
+    .navbar ~ main {
+      animation: mm-enter 0.35s var(--mm-ease);
+    }
+  }
+}
+@keyframes mm-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes mm-exit {
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+}
+@keyframes mm-down {
+  40% {
+    transform: translateY(20px);
+  }
+  41% {
+    transform: translateY(-20px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes mm-slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes mm-fade {
+  from {
+    opacity: 0;
+  }
+}
