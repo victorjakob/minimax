@@ -19,7 +19,7 @@ export async function createClient() {
             );
           } catch {
             // Called from a Server Component, where cookies are read-only.
-            // The middleware refreshes the session instead.
+            // The proxy (src/proxy.js) refreshes the session instead.
           }
         },
       },

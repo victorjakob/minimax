@@ -47,7 +47,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="is">
+    <html lang="is" data-scroll-behavior="smooth">
       <body className="antialiased">{children}</body>
     </html>
   );

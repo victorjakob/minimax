@@ -213,6 +213,18 @@ export default function Editor() {
   const area = editing && content[editing.key];
   const listItems = listing && getPath(content[listing.key], listing.path);
 
+  // The list item the open dialog may delete, if it is editing one.
+  const removable = (() => {
+    if (!editing || !area) return null;
+    const m = editing.path.match(/^(.*)\.(\d+)$/);
+    if (!m || !["service", "member", "text"].includes(editing.type))
+      return null;
+    const list = getPath(area, m[1]);
+    if (!Array.isArray(list)) return null;
+    if (editing.type === "text" && list.length <= 1) return null;
+    return { listPath: m[1], list, index: Number(m[2]) };
+  })();
+
   return (
     <>
       {choice && (
@@ -352,25 +364,21 @@ export default function Editor() {
           onSave={(v) =>
             save(editing.key, editing.path ? setPath(area, editing.path, v) : v)
           }
-          onDelete={(() => {
-            const m = editing.path.match(/^(.*)\.(\d+)$/);
-            if (!m || !["service", "member", "text"].includes(editing.type))
-              return undefined;
-            const list = getPath(area, m[1]);
-            if (!Array.isArray(list)) return undefined;
-            if (editing.type === "text" && list.length <= 1) return undefined;
-            return async () => {
-              const res = await save(
-                editing.key,
-                setPath(
-                  area,
-                  m[1],
-                  list.filter((_, i) => i !== Number(m[2])),
-                ),
-              );
-              if (res.ok) setEditing(null);
-            };
-          })()}
+          onDelete={
+            removable
+              ? async () => {
+                  const res = await save(
+                    editing.key,
+                    setPath(
+                      area,
+                      removable.listPath,
+                      removable.list.filter((_, i) => i !== removable.index),
+                    ),
+                  );
+                  if (res.ok) setEditing(null);
+                }
+              : undefined
+          }
         />
       )}
 

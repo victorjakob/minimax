@@ -3,7 +3,7 @@ import Link from "next/link";
 import { requireAdmin } from "@/app/lib/auth";
 import { signOut } from "../actions";
 
-// Everything inside here needs a signed-in admin. The middleware already sends visitors
+// Everything inside here needs a signed-in admin. The proxy already sends visitors
 // without a session to the login page; this also checks the admin list on every request.
 export default async function PanelLayout({ children }) {
   const admin = await requireAdmin();

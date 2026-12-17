@@ -3,7 +3,7 @@ import { createServerClient } from "@supabase/ssr";
 
 // Keeps the admin's login fresh. Only runs on /admin and /auth, so the public site
 // stays fully static and fast.
-export async function middleware(request) {
+export async function proxy(request) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(

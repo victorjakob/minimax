@@ -1,6 +1,6 @@
 # MiniMax · minimax.is
 
-Website for MiniMax bókhaldsþjónusta. Next.js 15 (App Router), Tailwind, Supabase, Resend.
+Website for MiniMax bókhaldsþjónusta. Next.js 16 (App Router), Tailwind, Supabase, Resend.
 
 ## Run locally
 
@@ -18,7 +18,7 @@ area: `settings`, `home`, `services`, `about`, `contact`) and checked against th
 `schema.js`. Anything not saved yet, or any time Supabase can't be reached, falls back to
 `defaults.js`, so the site never renders empty.
 
-Pages are static. Saving in the admin calls `revalidateTag`, so changes show within seconds.
+Pages are static. Saving in the admin calls `updateTag`, so changes show within seconds.
 
 ## Admin (`/admin`)
 

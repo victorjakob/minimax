@@ -1,6 +1,6 @@
 "use server";
 
-import { revalidateTag } from "next/cache";
+import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { getAdmin, requireAdmin } from "@/app/lib/auth";
 import { createClient } from "@/app/lib/supabase/server";
@@ -36,8 +36,8 @@ export async function saveContent(key, data) {
     return { ok: false, error: "Ekki tókst að vista. Reyndu aftur." };
   }
 
-  revalidateTag(contentTag(key));
-  if (key === "settings") revalidateTag(CONTENT_TAG);
+  updateTag(contentTag(key));
+  if (key === "settings") updateTag(CONTENT_TAG);
   return { ok: true, data: parsed.data };
 }
 
